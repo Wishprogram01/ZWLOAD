@@ -1,4 +1,4 @@
-# ⚡ zwload
+# ⚡ ZWLOAD HTTP
 
 ![Rust](https://img.shields.io/badge/Rust-1.75%2B-orange?logo=rust)
 ![License](https://img.shields.io/badge/License-MIT-blue.svg)
