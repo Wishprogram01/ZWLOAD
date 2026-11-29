@@ -11,7 +11,8 @@ Designed for developers and SREs to quickly stress-test local services, APIs, an
 <!-- 💡 Tip: Rakam GIF terminal guna vhs atau asciinema, kemudian gantikan pautan di bawah -->
 <!-- ![zwload demo](./assets/demo.gif) -->
 
-<img width="1885" height="1005" alt="image" src="https://github.com/user-attachments/assets/570de947-0130-45c9-91a7-d6c563d32a38" />
+<img width="1892" height="1007" alt="image" src="https://github.com/user-attachments/assets/40545e92-bacc-40dd-8153-939c86cce75d" />
+
 
 ---
 
