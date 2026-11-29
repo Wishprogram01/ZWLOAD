@@ -21,7 +21,7 @@ pub fn render(f: &mut Frame, args: &Args, stats: &Stats, elapsed_secs: f64, prog
     let gauge = Gauge::default()
         .block(
             Block::default()
-                .title(format!(" KENCANG | Sasaran: {} (Tekan 'q' untuk henti) ", args.url))
+                .title(format!(" ZWLOAD | Target: {} (Click 'q' to stop) ", args.url))
                 .borders(Borders::ALL),
         )
         .gauge_style(Style::default().fg(Color::Cyan))
@@ -35,8 +35,8 @@ pub fn render(f: &mut Frame, args: &Args, stats: &Stats, elapsed_secs: f64, prog
     };
 
     let info = format!(
-        "Jumlah Request : {}   |   RPS Semasa : {:.1} req/s   |   Workers : {}\n\
-         Purata Latency : {:.1} ms   |   p95 : {} ms   |   p99 : {} ms\n\
+        "Total Request : {}   |   Current RPS : {:.1} req/s   |   Workers : {}\n\
+         Average Latency : {:.1} ms   |   p95 : {} ms   |   p99 : {} ms\n\
          Status Codes   : 2xx: {}  |  3xx: {}  |  4xx: {}  |  5xx: {}  |  Ralat: {}",
         stats.total_requests,
         rps,
@@ -52,12 +52,12 @@ pub fn render(f: &mut Frame, args: &Args, stats: &Stats, elapsed_secs: f64, prog
     );
 
     let summary = Paragraph::new(info)
-        .block(Block::default().title(" Statistik Langsung ").borders(Borders::ALL));
+        .block(Block::default().title(" Live statistics ").borders(Borders::ALL));
     f.render_widget(summary, chunks[1]);
 
     let spark_data: Vec<u64> = stats.recent_latencies.iter().copied().collect();
     let sparkline = Sparkline::default()
-        .block(Block::default().title(" Graf Latency Terkini (ms) ").borders(Borders::ALL))
+        .block(Block::default().title(" Latency Graf update (ms) ").borders(Borders::ALL))
         .data(&spark_data)
         .style(Style::default().fg(Color::Green));
     f.render_widget(sparkline, chunks[2]);
